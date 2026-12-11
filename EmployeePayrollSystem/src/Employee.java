@@ -1,26 +1,21 @@
 import java.math.BigDecimal;
 
-class Employee {
+public abstract class Employee {
+    private String employeeId;
     private String employeeName;
-    private BigDecimal dailyRate;
-    private int workingDays;
 
-    public Employee(String employeeName, BigDecimal dailyRate, int workingDays){
+    public Employee(String employeeId, String employeeName) {
+        this.employeeId = employeeId;
         this.employeeName = employeeName;
-        this.dailyRate = dailyRate;
-        this.workingDays = workingDays;
     }
 
-    public String getEmployeeName(){
+    public String getEmployeeId() {
+        return employeeId;
+    }
+
+    public String getEmployeeName() {
         return employeeName;
     }
 
-    public BigDecimal getDailyRate(){
-        return dailyRate;
-    }
-
-    public int getWorkingDays(){
-        return workingDays;
-    }
-
+    public abstract BigDecimal calculateSalary();
 }

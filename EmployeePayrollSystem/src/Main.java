@@ -2,22 +2,52 @@
 import java.math.BigDecimal;
 
 public class Main {
+
     public static void main(String[] args) {
+
+        Employee employee = new FullTimeEmployee(
+                "EMP003",
+                "Pedro Reyes",
+                new BigDecimal("17600")
+        );
 
         PayrollCalculator calculator = new PayrollCalculator();
 
-        Employee employee1 = new FullTimeEmployee(
-                "EMP001",
-                "Juan",
-                new BigDecimal("30000"));
+        try {
 
-        Employee employee2 = new PartTimeEmployee(
-                "EMP002",
-                "Maria",
-                new BigDecimal("150"),
-                80);
+            BigDecimal grossSalary =
+                    calculator.calculateGrossSalary(employee);
 
-        System.out.println(calculator.calculatePayroll(employee1));
-        System.out.println(calculator.calculatePayroll(employee2));
+            BigDecimal totalDeductions =
+                    calculator.calculateTotalDeductions(
+                            new BigDecimal("1500"),
+                            new BigDecimal("500")
+                    );
+
+            BigDecimal netSalary =
+                    calculator.calculateNetSalary(
+                            grossSalary,
+                            totalDeductions
+                    );
+
+            boolean requiresReview =
+                    calculator.requiresReview(
+                            grossSalary,
+                            totalDeductions
+                    );
+
+            System.out.println("Employee: " + employee.getEmployeeName());
+            System.out.println("Gross Salary: " + grossSalary);
+            System.out.println("Total Deductions: " + totalDeductions);
+            System.out.println("Net Salary: " + netSalary);
+            System.out.println("Requires Review: " + requiresReview);
+
+        } catch (IllegalArgumentException e) {
+
+            System.out.println(
+                    "Payroll Validation Error: " + e.getMessage()
+            );
+
+        }
     }
 }

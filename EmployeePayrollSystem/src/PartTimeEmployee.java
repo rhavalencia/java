@@ -41,4 +41,6 @@ public class PartTimeEmployee extends Employee {
                 BigDecimal.valueOf(hoursWorked)
         );
     }
+
+    
 }
